@@ -1,0 +1,185 @@
+INFO:     Will watch for changes in these directories: ['C:\\Users\\Rishab Sen\\Downloads\\instagram-clone']
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     Started reloader process [2164] using StatReload
+INFO:     Started server process [7676]
+INFO:     Waiting for application startup.
+WARNING: ImageKit credentials missing or placeholdered. Running in fallback (simulated URLs) mode.
+2026-07-06 18:30:11,916 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-07-06 18:30:11,916 INFO sqlalchemy.engine.Engine PRAGMA main.table_info("user")
+2026-07-06 18:30:11,916 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-07-06 18:30:11,917 INFO sqlalchemy.engine.Engine PRAGMA main.table_info("posts")
+2026-07-06 18:30:11,918 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-07-06 18:30:11,918 INFO sqlalchemy.engine.Engine COMMIT
+INFO:     Application startup complete.
+INFO:     127.0.0.1:53707 - "GET /hello-world HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53711 - "GET /hello-world HTTP/1.1" 200 OK
+2026-07-06 18:30:56,418 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-07-06 18:30:56,429 INFO sqlalchemy.engine.Engine SELECT user.username, user.created_at, user.id, user.email, user.hashed_password, user.is_active, user.is_superuser, user.is_verified 
+FROM user 
+WHERE lower(user.email) = lower(?)
+2026-07-06 18:30:56,429 INFO sqlalchemy.engine.Engine [generated in 0.00040s] ('test_8844b8@example.com',)
+2026-07-06 18:30:56,537 INFO sqlalchemy.engine.Engine INSERT INTO user (username, created_at, id, email, hashed_password, is_active, is_superuser, is_verified) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+2026-07-06 18:30:56,537 INFO sqlalchemy.engine.Engine [generated in 0.00065s] ('user_895820', '2026-07-06 13:00:56.537379', '33d24cdc-ad22-4520-b566-c00f2b124181', 'test_8844b8@example.com', '$argon2id$v=19$m=65536,t=3,p=4$zzxz0/VumqrsRRFSM6dywg$13K9rFVwzNMZYOS5CZmnMpIp2FXDttykU7E1V0TW/fU', 1, 0, 0)
+2026-07-06 18:30:56,541 INFO sqlalchemy.engine.Engine COMMIT
+2026-07-06 18:30:56,547 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-07-06 18:30:56,550 INFO sqlalchemy.engine.Engine SELECT user.username, user.created_at, user.id, user.email, user.hashed_password, user.is_active, user.is_superuser, user.is_verified 
+FROM user 
+WHERE user.id = ?
+2026-07-06 18:30:56,550 INFO sqlalchemy.engine.Engine [generated in 0.00040s] ('33d24cdc-ad22-4520-b566-c00f2b124181',)
+2026-07-06 18:30:56,555 INFO sqlalchemy.engine.Engine SELECT posts.id AS posts_id, posts.caption AS posts_caption, posts.url AS posts_url, posts.file_type AS posts_file_type, posts.file_name AS posts_file_name, posts.created_at AS posts_created_at, posts.user_id AS posts_user_id 
+FROM posts 
+WHERE ? = posts.user_id
+2026-07-06 18:30:56,555 INFO sqlalchemy.engine.Engine [generated in 0.00037s] ('33d24cdc-ad22-4520-b566-c00f2b124181',)
+User user_895820 (ID: 33d24cdc-ad22-4520-b566-c00f2b124181) has registered successfully.
+INFO:     127.0.0.1:53712 - "POST /auth/register HTTP/1.1" 201 Created
+2026-07-06 18:30:56,559 INFO sqlalchemy.engine.Engine ROLLBACK
+2026-07-06 18:30:56,576 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-07-06 18:30:56,576 INFO sqlalchemy.engine.Engine SELECT user.username, user.created_at, user.id, user.email, user.hashed_password, user.is_active, user.is_superuser, user.is_verified 
+FROM user 
+WHERE lower(user.email) = lower(?)
+2026-07-06 18:30:56,576 INFO sqlalchemy.engine.Engine [cached since 0.148s ago] ('test_8844b8@example.com',)
+2026-07-06 18:30:56,582 INFO sqlalchemy.engine.Engine SELECT user_1.id AS user_1_id, posts.id AS posts_id, posts.caption AS posts_caption, posts.url AS posts_url, posts.file_type AS posts_file_type, posts.file_name AS posts_file_name, posts.created_at AS posts_created_at, posts.user_id AS posts_user_id 
+FROM user AS user_1 JOIN posts ON user_1.id = posts.user_id 
+WHERE user_1.id IN (?)
+2026-07-06 18:30:56,582 INFO sqlalchemy.engine.Engine [generated in 0.00038s] ('33d24cdc-ad22-4520-b566-c00f2b124181',)
+INFO:     127.0.0.1:53713 - "POST /auth/jwt/login HTTP/1.1" 200 OK
+2026-07-06 18:30:56,691 INFO sqlalchemy.engine.Engine ROLLBACK
+2026-07-06 18:30:56,707 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-07-06 18:30:56,708 INFO sqlalchemy.engine.Engine SELECT user.username, user.created_at, user.id, user.email, user.hashed_password, user.is_active, user.is_superuser, user.is_verified 
+FROM user 
+WHERE user.id = ?
+2026-07-06 18:30:56,708 INFO sqlalchemy.engine.Engine [generated in 0.00028s] ('33d24cdc-ad22-4520-b566-c00f2b124181',)
+2026-07-06 18:30:56,710 INFO sqlalchemy.engine.Engine SELECT user_1.id AS user_1_id, posts.id AS posts_id, posts.caption AS posts_caption, posts.url AS posts_url, posts.file_type AS posts_file_type, posts.file_name AS posts_file_name, posts.created_at AS posts_created_at, posts.user_id AS posts_user_id 
+FROM user AS user_1 JOIN posts ON user_1.id = posts.user_id 
+WHERE user_1.id IN (?)
+2026-07-06 18:30:56,711 INFO sqlalchemy.engine.Engine [cached since 0.1285s ago] ('33d24cdc-ad22-4520-b566-c00f2b124181',)
+INFO:     127.0.0.1:53714 - "GET /users/me HTTP/1.1" 200 OK
+2026-07-06 18:30:56,713 INFO sqlalchemy.engine.Engine ROLLBACK
+2026-07-06 18:30:56,728 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-07-06 18:30:56,728 INFO sqlalchemy.engine.Engine SELECT user.username, user.created_at, user.id, user.email, user.hashed_password, user.is_active, user.is_superuser, user.is_verified 
+FROM user 
+WHERE user.id = ?
+2026-07-06 18:30:56,729 INFO sqlalchemy.engine.Engine [cached since 0.02108s ago] ('33d24cdc-ad22-4520-b566-c00f2b124181',)
+2026-07-06 18:30:56,731 INFO sqlalchemy.engine.Engine SELECT user_1.id AS user_1_id, posts.id AS posts_id, posts.caption AS posts_caption, posts.url AS posts_url, posts.file_type AS posts_file_type, posts.file_name AS posts_file_name, posts.created_at AS posts_created_at, posts.user_id AS posts_user_id 
+FROM user AS user_1 JOIN posts ON user_1.id = posts.user_id 
+WHERE user_1.id IN (?)
+2026-07-06 18:30:56,731 INFO sqlalchemy.engine.Engine [cached since 0.1492s ago] ('33d24cdc-ad22-4520-b566-c00f2b124181',)
+ImageKit fallback: Using dummy URL https://picsum.photos/seed/422/600/400 for local file test_pic.jpg
+2026-07-06 18:30:56,734 INFO sqlalchemy.engine.Engine INSERT INTO posts (id, caption, url, file_type, file_name, created_at, user_id) VALUES (?, ?, ?, ?, ?, ?, ?)
+2026-07-06 18:30:56,734 INFO sqlalchemy.engine.Engine [generated in 0.00040s] ('5b3b1f0501c74ce58d9715876efc1f38', 'Hello world from integration test!', 'https://picsum.photos/seed/422/600/400', 'image', 'test_pic.jpg', '2026-07-06 13:00:56.734639', '33d24cdcad224520b566c00f2b124181')
+2026-07-06 18:30:56,737 INFO sqlalchemy.engine.Engine COMMIT
+2026-07-06 18:30:56,742 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-07-06 18:30:56,743 INFO sqlalchemy.engine.Engine SELECT posts.id, posts.caption, posts.url, posts.file_type, posts.file_name, posts.created_at, posts.user_id 
+FROM posts 
+WHERE posts.id = ?
+2026-07-06 18:30:56,743 INFO sqlalchemy.engine.Engine [generated in 0.00023s] ('5b3b1f0501c74ce58d9715876efc1f38',)
+2026-07-06 18:30:56,747 INFO sqlalchemy.engine.Engine SELECT posts_1.id AS posts_1_id, user.username AS user_username, user.created_at AS user_created_at, user.id AS user_id, user.email AS user_email, user.hashed_password AS user_hashed_password, user.is_active AS user_is_active, user.is_superuser AS user_is_superuser, user.is_verified AS user_is_verified 
+FROM posts AS posts_1 JOIN user ON user.id = posts_1.user_id 
+WHERE posts_1.id IN (?)
+2026-07-06 18:30:56,747 INFO sqlalchemy.engine.Engine [generated in 0.00032s] ('5b3b1f0501c74ce58d9715876efc1f38',)
+2026-07-06 18:30:56,749 INFO sqlalchemy.engine.Engine ROLLBACK
+INFO:     127.0.0.1:53715 - "POST /post HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "C:\Users\Rishab Sen\Downloads\instagram-clone\venv\Lib\site-packages\uvicorn\protocols\http\httptools_impl.py", line 422, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        self.scope, self.receive, self.send
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Rishab Sen\Downloads\instagram-clone\venv\Lib\site-packages\uvicorn\middleware\proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Rishab Sen\Downloads\instagram-clone\venv\Lib\site-packages\fastapi\applications.py", line 1163, in __call__
+    await super().__call__(scope, receive, send)
+  File "C:\Users\Rishab Sen\Downloads\instagram-clone\venv\Lib\site-packages\starlette\applications.py", line 90, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\Rishab Sen\Downloads\instagram-clone\venv\Lib\site-packages\starlette\middleware\errors.py", line 186, in __call__
+    raise exc
+  File "C:\Users\Rishab Sen\Downloads\instagram-clone\venv\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\Rishab Sen\Downloads\instagram-clone\venv\Lib\site-packages\starlette\middleware\cors.py", line 88, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\Rishab Sen\Downloads\instagram-clone\venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\Rishab Sen\Downloads\instagram-clone\venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\Rishab Sen\Downloads\instagram-clone\venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\Rishab Sen\Downloads\instagram-clone\venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\Rishab Sen\Downloads\instagram-clone\venv\Lib\site-packages\starlette\routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\Rishab Sen\Downloads\instagram-clone\venv\Lib\site-packages\fastapi\routing.py", line 2683, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\Rishab Sen\Downloads\instagram-clone\venv\Lib\site-packages\fastapi\routing.py", line 1753, in handle
+    await self.original_router.handle(scope, receive, send)
+  File "C:\Users\Rishab Sen\Downloads\instagram-clone\venv\Lib\site-packages\fastapi\routing.py", line 2738, in handle
+    await included_router._handle_selected(scope, receive, send)
+  File "C:\Users\Rishab Sen\Downloads\instagram-clone\venv\Lib\site-packages\fastapi\routing.py", line 1773, in _handle_selected
+    await original_route.handle(scope, receive, send)
+  File "C:\Users\Rishab Sen\Downloads\instagram-clone\venv\Lib\site-packages\fastapi\routing.py", line 1264, in handle
+    await app(scope, receive, send)
+  File "C:\Users\Rishab Sen\Downloads\instagram-clone\venv\Lib\site-packages\fastapi\routing.py", line 150, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\Rishab Sen\Downloads\instagram-clone\venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\Rishab Sen\Downloads\instagram-clone\venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\Rishab Sen\Downloads\instagram-clone\venv\Lib\site-packages\fastapi\routing.py", line 136, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\Rishab Sen\Downloads\instagram-clone\venv\Lib\site-packages\fastapi\routing.py", line 711, in app
+    content = await serialize_response(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<11 lines>...
+    )
+    ^
+  File "C:\Users\Rishab Sen\Downloads\instagram-clone\venv\Lib\site-packages\fastapi\routing.py", line 316, in serialize_response
+    raise ResponseValidationError(
+    ...<3 lines>...
+    )
+fastapi.exceptions.ResponseValidationError: 1 validation error:
+  {'type': 'model_attributes_type', 'loc': ('response', 'user'), 'msg': 'Input should be a valid dictionary or object to extract fields from', 'input': None}
+
+  File "C:\Users\Rishab Sen\Downloads\instagram-clone\app\routes\posts.py", line 53, in create_post
+    POST /post
+WARNING:  StatReload detected changes in 'app\models.py'. Reloading...
+ INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [7676]
+INFO:     Started server process [15268]
+INFO:     Waiting for application startup.
+WARNING: ImageKit credentials missing or placeholdered. Running in fallback (simulated URLs) mode.
+2026-07-06 18:34:02,656 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-07-06 18:34:02,656 INFO sqlalchemy.engine.Engine PRAGMA main.table_info("user")
+2026-07-06 18:34:02,657 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-07-06 18:34:02,659 INFO sqlalchemy.engine.Engine PRAGMA main.table_info("posts")
+2026-07-06 18:34:02,659 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-07-06 18:34:02,661 INFO sqlalchemy.engine.Engine COMMIT
+INFO:     Application startup complete.
+2026-07-06 18:38:24,002 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-07-06 18:38:24,009 INFO sqlalchemy.engine.Engine SELECT posts.id, posts.caption, posts.url, posts.file_type, posts.file_name, posts.created_at, posts.user_id 
+FROM posts ORDER BY posts.created_at DESC
+ LIMIT ? OFFSET ?
+2026-07-06 18:38:24,010 INFO sqlalchemy.engine.Engine [generated in 0.00105s] (30, 0)
+2026-07-06 18:38:24,020 INFO sqlalchemy.engine.Engine SELECT user.id AS user_id, user.username AS user_username, user.created_at AS user_created_at, user.email AS user_email, user.hashed_password AS user_hashed_password, user.is_active AS user_is_active, user.is_superuser AS user_is_superuser, user.is_verified AS user_is_verified 
+FROM user 
+WHERE user.id IN (?, ?, ?, ?, ?, ?)
+2026-07-06 18:38:24,021 INFO sqlalchemy.engine.Engine [generated in 0.00095s] ('33d24cdc-ad22-4520-b566-c00f2b124181', '742efa1b-d377-46ef-969f-eaf7af4c3dd3', '74b7bff6-86db-48e1-8654-09f94cc6c3ef', '9be0dd97-b261-444d-937e-b1792b05eed6', 'b90813a7-15e4-4303-916d-af3da07f01e9', 'fd4b7bb3-7a47-40a1-9efa-47d71c2b7269')
+INFO:     127.0.0.1:53220 - "GET /posts?limit=30 HTTP/1.1" 200 OK
+2026-07-06 18:38:24,044 INFO sqlalchemy.engine.Engine ROLLBACK
+2026-07-06 18:39:10,177 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-07-06 18:39:10,179 INFO sqlalchemy.engine.Engine SELECT posts.id, posts.caption, posts.url, posts.file_type, posts.file_name, posts.created_at, posts.user_id 
+FROM posts ORDER BY posts.created_at DESC
+ LIMIT ? OFFSET ?
+2026-07-06 18:39:10,179 INFO sqlalchemy.engine.Engine [cached since 46.17s ago] (30, 0)
+2026-07-06 18:39:10,183 INFO sqlalchemy.engine.Engine SELECT user.id AS user_id, user.username AS user_username, user.created_at AS user_created_at, user.email AS user_email, user.hashed_password AS user_hashed_password, user.is_active AS user_is_active, user.is_superuser AS user_is_superuser, user.is_verified AS user_is_verified 
+FROM user 
+WHERE user.id IN (?, ?, ?, ?, ?, ?)
+2026-07-06 18:39:10,184 INFO sqlalchemy.engine.Engine [cached since 46.16s ago] ('33d24cdc-ad22-4520-b566-c00f2b124181', '742efa1b-d377-46ef-969f-eaf7af4c3dd3', '74b7bff6-86db-48e1-8654-09f94cc6c3ef', '9be0dd97-b261-444d-937e-b1792b05eed6', 'b90813a7-15e4-4303-916d-af3da07f01e9', 'fd4b7bb3-7a47-40a1-9efa-47d71c2b7269')
+INFO:     127.0.0.1:55863 - "GET /posts?limit=30 HTTP/1.1" 200 OK
+2026-07-06 18:39:10,191 INFO sqlalchemy.engine.Engine ROLLBACK
+INFO:     127.0.0.1:63163 - "GET /hello-world HTTP/1.1" 200 OK
